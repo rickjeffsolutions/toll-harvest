@@ -1,0 +1,137 @@
+# toll-harvest .gitignore
+# started copy-pasting from stackoverflow at like 1am, don't judge me
+
+# ===== SECRETS (por favor don't commit these again like you did in March) =====
+*.env
+.env
+.env.*
+.env.local
+.env.production
+!.env.example
+config/secrets.yml
+config/secrets.json
+secrets/
+credentials/
+*_credentials.json
+*_service_account.json
+
+# vault stuff -- TODO: ask Priya if we're actually using vault or just pretending
+.vault-token
+vault-config.hcl
+
+# ===== THE SHAME FOLDER =====
+# DO NOT REMOVE THIS LINE. EVER. I mean it. CR-2291
+tmp/excel_imports/
+tmp/
+scratch/
+*.xlsx
+*.xls
+# ugh. why do road operators still send us excel files in 2024
+# nvm I know why. it's always why.
+
+# ===== vendor / operator API credentials =====
+# each toll authority has its own special snowflake auth format lol
+vendor/transurban/
+vendor/kapsch/auth*
+vendor/etan/secrets*
+operator_keys/
+plaza_configs/*.key
+plaza_configs/*.pem
+
+# ETAN integration -- still broken since April 3rd, Dmitri knows why (#441)
+etan_handshake.log
+etan_session_*.bin
+
+# ===== node =====
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.yarn/cache
+.pnp.*
+
+# ===== python =====
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.eggs/
+*.so
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ===== go (the gRPC gateway stuff) =====
+*.test
+vendor/
+# not the vendor/ above, this one is the go vendor dir
+# yes I know this is confusing. JIRA-8827
+
+# ===== db / migrations mess =====
+*.sqlite
+*.sqlite3
+db/*.dump
+db/backups/
+pg_dumps/
+# one time someone committed a 4GB dump. never again. never. again.
+
+# ===== logs =====
+logs/
+*.log
+log/
+# nein danke
+*.log.*
+toll_events_*.jsonl
+
+# ===== infra / terraform =====
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+# не трогай — asked ops three times and they keep forgetting
+override.tf
+override.tf.json
+*_override.tf
+
+# ===== docker leftovers =====
+.docker/
+docker-compose.override.yml
+
+# ===== local dev junk =====
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/settings.json
+# .vscode/extensions.json is fine to commit, I think? maybe?
+*.sublime-workspace
+
+# ===== reports and exports people emailed me =====
+reports/
+exports/
+*.pdf
+# except the compliance cert, that one can stay
+!docs/compliance/TransUnion_SLA_cert_2023.pdf
+
+# ===== misc things I burned myself with =====
+*.pem
+*.p12
+*.pfx
+*.crt
+*.key
+!certs/lets_encrypt_root.crt
+jwt_secret*
+hmac_key*
+
+# cache
+.cache/
+redis-dump.rdb
